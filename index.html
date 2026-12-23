@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перелив: редактор градиентов</title>
+<meta name="claude:search" content="Редактор градиентов: линейный, круговой, конический и сетка из цветных пятен, которые двигают пальцем. Чистые переходы без серой середины, зерно, экспорт в CSS, SVG и PNG для обоев. Крупный живой холст и панель настроек. Gradient generator, mesh gradient.">
+<meta name="description" content="Линейные, круговые, конические и сеточные градиенты с чистыми переходами. Экспорт в CSS, SVG и PNG.">
+<meta property="og:title" content="Перелив: редактор градиентов">
+<meta property="og:description" content="Линейные, круговые, конические и сеточные градиенты с чистыми переходами. Экспорт в CSS, SVG и PNG.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<section class="stage" aria-label="Градиент"><canvas aria-hidden="true"></canvas><div class="top"><span class="brand">Перелив</span><button type="button" class="ib" id="undo" aria-label="Отменить" data-icon="undo"></button><button type="button" class="ib" id="hide" aria-label="Скрыть точки и надпись" aria-pressed="false" data-icon="eye"></button><button type="button" class="ib" id="random" aria-label="Случайный градиент" data-icon="shuffle"></button></div><div id="dots"></div><h1>Цвет в движении</h1></section>
+<main class="panel"><section><h2>Готовые</h2><div class="presets"></div></section>
+<section><h2>Вид</h2><div class="seg full kinds"><button type="button" data-kind="mesh">Сетка</button><button type="button" data-kind="linear">Линейный</button><button type="button" data-kind="radial">Круговой</button><button type="button" data-kind="conic">Конический</button></div></section>
+<section><h2>Цвета</h2><div class="track" id="track"></div><div id="swatches"></div><div class="one"><input class="in" type="color" id="native" aria-label="Выбрать цвет"><label class="lab">Код<input class="in" id="hex" spellcheck="false" maxlength="22"></label><label class="lab" id="atBox">Место, %<input class="in" type="number" id="at" min="0" max="100"></label></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="add" data-icon="plus">Цвет</button><button type="button" class="btn" id="del" data-icon="trash">Убрать</button></div></section>
+<section id="spaceBox"><h2>Переход</h2><div class="seg full" id="space"><button type="button" data-space="oklab">Чистый</button><button type="button" data-space="oklch">Радужный</button><button type="button" data-space="srgb">Обычный</button></div></section>
+<section><h2>Настройка</h2><div id="angleBox"><label class="lab" for="angle"><span>Угол <output></output></span></label><input type="range" id="angle" min="0" max="360"></div><div id="sizeBox"><label class="lab" for="size"><span>Размер пятен <output></output></span></label><input type="range" id="size" min="30" max="120"></div><label class="lab" for="grain"><span>Зерно <output></output></span></label><input type="range" id="grain" min="0" max="60"></section>
+<section><h2>Забрать</h2><div class="seg" id="formats" style="margin-bottom:10px"><button type="button" data-f="css" aria-pressed="true">CSS</button><button type="button" data-f="svg" aria-pressed="false">SVG</button></div><textarea class="in code" id="code" readonly aria-label="Код градиента"></textarea><div class="row"><button type="button" class="btn main" id="copyCode" data-icon="copy">Скопировать код</button><button type="button" class="btn" id="svgFile" data-icon="download">SVG</button></div><p class="help" id="note"></p><label class="lab" style="margin:16px 0 10px">Картинка<select class="in" id="dims"><option value="1920x1080">Экран 1920×1080</option><option value="3840x2160">Экран 4K 3840×2160</option><option value="1290x2796">Обои для телефона 1290×2796</option><option value="1080x1080">Пост 1080×1080</option><option value="1080x1920">История 1080×1920</option></select></label><button type="button" class="btn main" id="png" style="width:100%" data-icon="download">Скачать PNG</button></section></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
